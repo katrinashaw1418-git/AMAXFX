@@ -89,9 +89,7 @@ function SidebarContent({ onNavClick }: { onNavClick?: () => void }) {
               {user ? `${user.firstName} ${user.lastName}` : "Guest"}
             </p>
             <p className="text-xs text-gray-500">
-              {user?.email === "demo@amaxglobal.com.au"
-                ? "Simulation Account"
-                : user?.kycStatus === "verified" ? "Verified Client" : "Client"}
+              {user?.email === "demo@amaxglobal.com.au" ? "Simulation record — services inactive" : "Existing account — services inactive"}
             </p>
           </div>
           <ChevronRight className="w-4 h-4 text-gray-400 flex-shrink-0" />

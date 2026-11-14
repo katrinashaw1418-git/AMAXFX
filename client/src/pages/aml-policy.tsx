@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Coins, ArrowLeft } from "lucide-react";
 
 // Public summary of AMAX's AML/CTF Program. Keep this page consistent with the
-// approved internal Program: every statement here must be traceable to it.
+// internal Program and actual readiness: do not imply controls already operate.
 // Regulatory status: enrolled with AUSTRAC; registration applications under
 // assessment; NOT registered and not providing designated services.
-const UPDATED = "5 November 2026";
+const UPDATED = "14 November 2026";
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
@@ -55,22 +55,23 @@ export default function AmlPolicy() {
         </div>
 
         <div className="rounded-lg p-5 text-sm" style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.15)" }}>
-          <strong>Public summary.</strong> This page summarises AMAX's AML/CTF framework. AMAX's full AML/CTF Program is an internal document approved by its Director. AMAX is not yet providing remittance or digital currency exchange services.
+          <strong>Public summary.</strong> AMAX is not yet registered with AUSTRAC and does not currently provide remittance or cryptocurrency services. Before a service begins, AMAX will have an approved and implemented AML/CTF Program, appropriate provider arrangements and tested controls. This page describes the planned framework; it does not certify completed implementation or provider acceptance.
         </div>
 
         <div className="space-y-10">
 
           <Section id="s1" title="1. About AMAX and Our Regulatory Status">
             <p>AMAX GLOBAL Pty Ltd (ACN 690 827 608, ABN 54 690 827 608) is an Australian company. It is enrolled with the Australian Transaction Reports and Analysis Centre (AUSTRAC) and has applied for registration on AUSTRAC's Remittance Sector Register and Virtual Asset Service Provider Register. Those applications are under assessment. AMAX is not registered and will not provide the services below unless and until registration is granted.</p>
-            <p>If registered, AMAX intends to provide:</p>
+            <p>After the relevant registration and operating arrangements are complete, AMAX intends to provide:</p>
             <List items={[
               "Remittance services as an independent remittance dealer: domestic and international funds transfers on behalf of customers",
-              "Digital currency exchange (virtual asset) services: exchange between Australian dollars and Bitcoin (BTC), Ether (ETH), Tether (USDT) and USD Coin (USDC)",
+              "Virtual asset exchange: buying and selling Bitcoin (BTC), Ether (ETH), Tether (USDT) and USD Coin (USDC) with Australian dollars, and exchanging one supported cryptocurrency for another",
             ]} />
+            <p>Cash-remittance outlets in Sydney and Brisbane are planned for a later stage, subject to suitable premises, permitted cash banking, trained personnel and tested controls. AMAX does not accept cash now.</p>
           </Section>
 
           <Section id="s2" title="2. Customer Funds">
-            <p>AMAX will not hold customer money or digital assets between transactions. Each instruction is funded by the customer for that transaction only, executed through regulated third-party providers and paid out to the customer's verified bank account or wallet, or to the nominated recipient of a remittance. AMAX does not accept cash.</p>
+            <p>The proposed service funds, executes and settles each customer order separately, without reusable fiat or cryptocurrency balances. Amounts may remain unsettled while execution, payout, a refund or a lawful hold is resolved. The selected providers, funds and asset-control arrangements and customer rights will be documented and explained before customers use the service. Initial provider engagement does not establish an operational arrangement.</p>
           </Section>
 
           <Section id="s3" title="3. Legislative Framework">
@@ -93,12 +94,12 @@ export default function AmlPolicy() {
           </Section>
 
           <Section id="s5" title="5. Risk Assessment">
-            <p>AMAX has assessed its money laundering, terrorism financing and proliferation financing risks across its customers, services, delivery channels and the countries it deals with. The risk assessment is reviewed at least annually and whenever there is a material change.</p>
+            <p>AMAX is assessing money laundering, terrorism financing and proliferation financing risks across its intended customers, services, delivery channels, countries and provider arrangements. The risk assessment and controls must be approved and reflect the final arrangements before the relevant service begins. Reviews will occur at least annually and when risks or the business change materially.</p>
           </Section>
 
           <Section id="s6" title="6. Customer Due Diligence">
             <List items={[
-              "Every customer is identified and verified before any designated service is provided; unverified customers cannot transact",
+              "Required customer identification and verification will be completed before a designated service; unverified customers will not transact",
               "Individuals, sole traders and companies only; beneficial owners holding 25% or more, or otherwise controlling a company, are identified and verified",
               "Screening of customers and beneficial owners for sanctions (DFAT Consolidated List and UN lists), politically exposed persons and adverse information, at onboarding and on an ongoing basis",
               "Enhanced due diligence, including source of funds and source of wealth and senior approval, for PEPs, higher-risk countries and unusual activity",
@@ -107,24 +108,24 @@ export default function AmlPolicy() {
           </Section>
 
           <Section id="s7" title="7. Transaction Monitoring">
-            <p>Transactions will be monitored using defined rules and manual review, including single or linked transactions of AUD 10,000 or more in 24 hours, structuring, rapid conversion between fiat and digital currency without a clear purpose, transfers involving higher-risk jurisdictions, and blockchain analytics on wallets. Alerts are reviewed by the AML/CTF Compliance Officer within 24 hours.</p>
+            <p>Before launch, AMAX will implement and test transaction monitoring, aggregation and review procedures, sanctions and PEP screening, and applicable wallet and blockchain checks. Suspicious patterns and alerts will be escalated to the AML/CTF Compliance Officer. A transfer will not proceed if a required screening or release control cannot be completed. Provider configuration and effectiveness are not represented as established by this public summary.</p>
           </Section>
 
           <Section id="s8" title="8. Reporting to AUSTRAC">
             <List items={[
               "Suspicious matter reports: as soon as practicable, and within 24 hours for terrorism financing suspicions or three business days for other suspicions",
-              "International funds transfer instruction reports for international transfers sent or received for customers",
-              "Threshold transaction reports apply only to cash; AMAX does not accept cash",
+              "International funds transfer instruction reports where required for AMAX's role and the applicable reporting regime",
+              "Threshold transaction reports for qualifying physical-cash transactions if the planned retail cash service commences; cash is not accepted now",
               "Annual compliance reports when requested by AUSTRAC",
             ]} />
           </Section>
 
           <Section id="s9" title="9. Travel Rule">
-            <p>For value transfers, including virtual asset transfers, AMAX will collect, verify and pass on the required originator and beneficiary information. A transfer will not be processed where the required information cannot be obtained, unless it has been individually risk-assessed and approved in writing by the AML/CTF Compliance Officer.</p>
+            <p>Before any applicable transfer, AMAX will obtain, verify and exchange the information required by law and apply the relevant counterparty and self-hosted-wallet procedures. A transfer will not proceed where a mandatory requirement cannot be met. An internal risk assessment or approval cannot override a mandatory legal requirement. Decisions and exceptions permitted by law will be documented.</p>
           </Section>
 
           <Section id="s10" title="10. Record Keeping">
-            <p>Customer identification, transaction, reporting, Travel Rule, training and monitoring records are kept for at least 7 years.</p>
+            <p>AMAX will retain customer identification, transaction, reporting, Travel Rule, training and monitoring records for the applicable statutory periods, including seven-year requirements. Recordkeeping and access arrangements must be in place before the relevant service starts.</p>
           </Section>
 
           <Section id="s11" title="11. Contact">

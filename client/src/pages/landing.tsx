@@ -37,21 +37,21 @@ const NAVY = "#002366";
 // AUSTRAC confirms registration in writing. Any change to regulatory wording on this
 // site must be approved by the AML/CTF Compliance Officer first.
 const STATUS_LINE =
-  "Pre-launch: AMAX GLOBAL Pty Ltd has applied to AUSTRAC for registration and is not yet providing remittance or digital currency exchange services.";
+  "AMAX Global Pty Ltd has applied for AUSTRAC registration. The applications are under assessment. AMAX is not yet registered, services are not available and we are not opening customer service accounts.";
 
 const services = [
   {
     icon: Globe2,
     title: "FX Remittance",
-    description: "Send money domestically and overseas. Each transfer is funded for that transfer only, converted at the rate you accept and paid to the recipient's bank account.",
+    description: "Planned domestic and international money transfers, with each order funded and settled separately. Corridors, currencies, fees and timing will be confirmed before launch.",
     features: ["Rate and fees shown before you confirm", "Recipients checked before payment", "Funded one transfer at a time"],
     iconBg: "bg-green-100", iconColor: "text-green-700",
   },
   {
     icon: Bitcoin,
     title: "Digital Currency Exchange",
-    description: "Buy or sell BTC, ETH, USDT and USDC. Purchases are delivered to your own verified wallet and sale proceeds are paid to your own verified bank account.",
-    features: ["BTC, ETH, USDT & USDC", "Delivered to your own wallet", "AMAX does not hold your crypto"],
+    description: "Planned buying and selling of BTC, ETH, USDT and USDC with Australian dollars, and exchanging one supported cryptocurrency for another. Provider and asset-control arrangements remain to be finalised.",
+    features: ["BTC, ETH, USDT & USDC proposed", "Verified settlement destinations", "No reusable customer balances proposed"],
     iconBg: "bg-amber-100", iconColor: "text-amber-700",
   },
   {
@@ -67,23 +67,23 @@ const steps = [
   { step: "01", title: "Verify Your Identity", description: "Complete identity verification before using any service." },
   { step: "02", title: "Get a Quote",          description: "See the exchange rate and fees before you confirm." },
   { step: "03", title: "Fund the Transaction", description: "Pay in from your own bank account (or your own wallet, for a crypto sale) for that transaction only." },
-  { step: "04", title: "Receive the Payout",   description: "Money or crypto is sent to the verified destination. Nothing is held for you in between." },
+  { step: "04", title: "Receive the Payout",   description: "The order will be settled to the verified destination. Unsettled execution, payout, refunds or lawful holds will be tracked until resolved." },
 ];
 
 const compliancePoints = [
   "Identity verification before any designated service is provided",
   "Sanctions, PEP and adverse-media screening at onboarding and on an ongoing basis",
   "Transaction monitoring, with suspicious matters reported to AUSTRAC",
-  "No customer money or crypto held between transactions",
+  "Transaction-specific orders without reusable customer balances",
   "AUSTRAC registration applications under assessment — services not yet available",
   "Records kept for at least 7 years",
 ];
 
 const keyFeatures = [
   { icon: BarChart3, label: "Upfront Pricing",       description: "Exchange rate and fees displayed before you confirm",             iconBg: "bg-green-100",  iconColor: "text-green-700" },
-  { icon: Wallet,    label: "No Balances Held",      description: "Every transaction is paid out; AMAX does not hold customer funds between transactions", iconBg: "bg-purple-100", iconColor: "text-purple-700" },
+  { icon: Wallet,    label: "Transaction-Specific Model", description: "No reusable balances proposed; unsettled orders, refunds and lawful holds remain tracked until resolved", iconBg: "bg-purple-100", iconColor: "text-purple-700" },
   { icon: Lock,      label: "Secure by Design",      description: "Encrypted connections and audit logging",                          iconBg: "bg-slate-100",  iconColor: "text-slate-700" },
-  { icon: FileCheck, label: "Compliance First",      description: "AML/CTF Program in place; AUSTRAC registration applications under assessment", iconBg: "bg-green-100",  iconColor: "text-green-700" },
+  { icon: FileCheck, label: "Compliance Preparation", description: "Approved procedures and tested controls are required before services begin", iconBg: "bg-green-100",  iconColor: "text-green-700" },
   { icon: Building2, label: "Australian Company",    description: "AMAX GLOBAL Pty Ltd, ABN 54 690 827 608",                          iconBg: "bg-blue-100",   iconColor: "text-blue-700" },
   { icon: Users,     label: "Human Support",         description: "Email and phone support",                                         iconBg: "bg-purple-100", iconColor: "text-purple-700" },
 ];
@@ -159,12 +159,11 @@ export default function Landing() {
             Pre-launch · AUSTRAC registration applications under assessment
           </Badge>
           <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6">
-            FX Remittance &{" "}
-            <span className="text-blue-300">Digital Currency Exchange</span>
-            <br />Platform
+            Planned Money Transfers &{" "}
+            <span className="text-blue-300">Cryptocurrency Exchange</span>
           </h1>
           <p className="text-xl text-white/80 max-w-2xl mx-auto mb-10">
-            Send money and exchange between fiat and digital currencies. Each transaction is funded, converted and paid out to your own verified account or wallet.
+            We are preparing domestic and international remittance, AUD/cryptocurrency and crypto-to-crypto exchange, with each customer order funded and settled separately.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="#contact">
@@ -183,7 +182,7 @@ export default function Landing() {
             {[
               { Icon: Shield,       label: "Encrypted connections" },
               { Icon: FileCheck,    label: "Identity verified before any service" },
-              { Icon: CheckCircle2, label: "No funds held between transactions" },
+              { Icon: CheckCircle2, label: "No reusable balances proposed" },
             ].map(({ Icon, label }) => (
               <div key={label} className="flex items-center gap-2">
                 <Icon className="w-4 h-4 text-blue-300" />
@@ -201,7 +200,7 @@ export default function Landing() {
             <Badge className="mb-3" style={{ background: "#e8f0fe", color: NAVY, border: "none" }}>Planned Services</Badge>
             <h2 className="text-3xl font-bold mb-4" style={{ color: NAVY }}>What AMAX Will Offer</h2>
             <p className="max-w-xl mx-auto text-slate-500">
-              Services will start only after AUSTRAC registration is granted and our operating and compliance arrangements are in place.
+              Services will start only after AUSTRAC registration is granted and our banking, provider, operating and compliance arrangements are in place. We are also researching compact cash-remittance outlets in Sydney and Brisbane for a later stage, subject to premises and readiness. Cash is not accepted now.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -420,14 +419,14 @@ export default function Landing() {
                         value={contactForm.email} onChange={(e) => setContactForm((f) => ({ ...f, email: e.target.value }))} required />
                     </div>
                     <div>
-                      <Label htmlFor="contact-message" className="text-sm font-medium mb-1.5 block" style={{ color: NAVY }}>Message</Label>
-                      <Textarea id="contact-message" placeholder="How can we help you?" rows={4} className="border-slate-200 focus-visible:ring-blue-300 resize-none"
+                      <Label htmlFor="contact-message" className="text-sm font-medium mb-1.5 block" style={{ color: NAVY }}>Service of interest or brief enquiry</Label>
+                      <Textarea id="contact-message" placeholder="Tell us which planned service interests you. Do not include identity documents, bank details or financial information." rows={4} className="border-slate-200 focus-visible:ring-blue-300 resize-none"
                         value={contactForm.message} onChange={(e) => setContactForm((f) => ({ ...f, message: e.target.value }))} required />
                     </div>
                     <Button type="submit" className={`w-full ${NAVY_BTN}`}>
                       <Send className="w-4 h-4 mr-2" />Email Your Message
                     </Button>
-                    <p className="text-xs text-slate-400 text-center">Opens your email app. Or email info@amaxglobal.com.au directly.</p>
+                    <p className="text-xs text-slate-500 text-center">Registering interest does not open an account or start a service. Opens your email app; please send your enquiry there. <Link href="/privacy-policy" className="underline">Privacy Policy</Link></p>
                   </form>
                 )}
               </CardContent>

@@ -1,4 +1,5 @@
 import type { Express, Request } from "express";
+import { CUSTOMER_SERVICES_OPEN } from "../shared/service-status";
 import { createServer, type Server } from "http";
 import { createHash, createHmac, randomBytes } from "crypto";
 import { sendVerificationEmail, sendPasswordResetEmail, emailConfigured } from "./email";
@@ -50,7 +51,7 @@ const CRYPTO_CURRENCIES = ["BTC", "ETH", "USDT", "USDC"];
 // or phone sign-up) are refused unless PUBLIC_REGISTRATION_OPEN is explicitly "true".
 // Only set it after registration is granted, with the AML/CTF Compliance Officer's
 // written approval. Existing accounts can still sign in.
-const PUBLIC_REGISTRATION_OPEN = process.env.PUBLIC_REGISTRATION_OPEN === "true";
+const PUBLIC_REGISTRATION_OPEN = CUSTOMER_SERVICES_OPEN && process.env.PUBLIC_REGISTRATION_OPEN === "true";
 
 function refuseRegistration(res: import("express").Response) {
   return res.status(403).json({
@@ -798,6 +799,9 @@ async function backfillPortfolioHistory(userId: number, startDate: Date, endDate
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
 
+  // Existing records must survive a website deployment unchanged. Legacy
+  // financial migrations, demo resets and history backfills are not launch tasks.
+  if (CUSTOMER_SERVICES_OPEN) {
   // Ensure crypto + GBP FX rates exist (seed missing rows, reset sequence first)
   {
     const { db } = await import('./db');
@@ -1087,6 +1091,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   }
 
+  }
   // ---------------------------------------------------------------------------
   // Auth routes — login, current user, logout
   // ---------------------------------------------------------------------------
@@ -6060,8 +6065,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   }
 
   // Run immediately on startup, then every 15 minutes
-  refreshFxRates();
-  setInterval(refreshFxRates, 15 * 60 * 1000);
+  if (CUSTOMER_SERVICES_OPEN) {
+    refreshFxRates();
+    setInterval(refreshFxRates, 15 * 60 * 1000);
+  }
 
   return httpServer;
 }

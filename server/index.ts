@@ -5,9 +5,14 @@ import { registerRoutes } from "./routes";
 // import the `vite` package. setupVite (which requires vite) is lazy-loaded
 // further down via a runtime dynamic import — only in development.
 import { log, serveStatic } from "./static";
+import { prelaunchGuard } from "./prelaunch";
+import { CUSTOMER_SERVICES_OPEN } from "../shared/service-status";
 
 const app = express();
 app.set("trust proxy", 1); // Trust first proxy hop (Replit's reverse proxy sets X-Forwarded-For)
+// Refuse service requests before parsing uploads, contacting providers or writing
+// customer records. Existing authentication and staff review keep their guards.
+app.use(prelaunchGuard);
 
 // Webhook endpoints require the raw request body for HMAC signature verification.
 // This MUST be registered before express.json() so the raw buffer is preserved.
@@ -51,7 +56,7 @@ app.use((req, res, next) => {
 (async () => {
   // Run safe additive migrations before anything else.
   // These use IF NOT EXISTS so they are idempotent and safe to run on every boot.
-  try {
+  if (CUSTOMER_SERVICES_OPEN) try {
     const { db: migrationDb } = await import("./db");
     const { sql: sqlTag } = await import("drizzle-orm");
     await migrationDb.execute(sqlTag`ALTER TABLE users ADD COLUMN IF NOT EXISTS email_otp text`);
@@ -65,12 +70,14 @@ app.use((req, res, next) => {
 
   const server = await registerRoutes(app);
 
+  // Preserve pre-launch records: do not start financial/background writers.
+  if (CUSTOMER_SERVICES_OPEN) {
   // Cron-based ledger reconciliation — runs every 24 hours for all users.
   const { db: cronDb } = await import("./db");
   const { users: usersTable } = await import("@shared/schema");
   const { reconcileWalletBalances } = await import("./routes");
 
-  async function runReconciliation() {
+  const runReconciliation = async () => {
     try {
       const allUsers = await cronDb.select({ id: usersTable.id }).from(usersTable);
       for (const user of allUsers) {
@@ -82,10 +89,11 @@ app.use((req, res, next) => {
     } catch (e) {
       console.error("[reconciliation] cron error", e);
     }
-  }
+  };
 
   // Schedule 24-hour reconciliation
   setInterval(runReconciliation, 24 * 60 * 60 * 1000);
+  }
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;

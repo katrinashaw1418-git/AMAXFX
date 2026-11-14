@@ -15,7 +15,7 @@ export default function RegistrationClosed() {
           AMAX GLOBAL Pty Ltd has applied to AUSTRAC for registration and is not yet providing remittance or digital currency exchange services.
         </p>
         <p className="text-slate-600 mb-6">
-          New accounts can't be opened until registration is granted. You can register your interest and we will contact you if and when AMAX launches.
+          Registering your interest does not open an account, complete identity verification or start a financial service. Please provide only your name, email and service of interest. We will use those details to respond to your enquiry or provide the launch updates you request.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a href="mailto:info@amaxglobal.com.au?subject=Register%20interest%20in%20AMAX">
@@ -29,6 +29,7 @@ export default function RegistrationClosed() {
             </Button>
           </Link>
         </div>
+        <p className="mt-5 text-sm text-slate-500">Please do not send identity documents, bank details or funds. <Link href="/privacy-policy" className="underline">Privacy Policy</Link></p>
       </div>
     </div>
   );

@@ -241,7 +241,7 @@ export default function AdminCompliance() {
             </div>
             <div>
               <h1 className="text-xl font-bold text-slate-900">AMAX Compliance Dashboard</h1>
-              <p className="text-sm text-slate-500">AML/CTF Program v2.1 — Compliance Officer: Qin Xiong</p>
+              <p className="text-sm text-slate-500">Pre-launch compliance review — Compliance Officer: Katrina Stratford</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
