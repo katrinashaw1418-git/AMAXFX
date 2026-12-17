@@ -6,7 +6,12 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/contexts/auth";
 import Layout from "@/components/layout/layout";
-import ServicesUnavailable from "@/pages/services-unavailable";
+import Dashboard from "@/pages/dashboard";
+import WalletsNew from "@/pages/wallets-new";
+import FxExchange from "@/pages/fx-exchange";
+import Crypto from "@/pages/crypto";
+import Transactions from "@/pages/transactions";
+import Compliance from "@/pages/compliance";
 import Login from "@/pages/login";
 import Landing from "@/pages/landing";
 import PrivacyPolicy from "@/pages/privacy-policy";
@@ -52,7 +57,15 @@ function ProtectedApp() {
 
   return (
     <Layout>
-      <ServicesUnavailable />
+      <Switch>
+        <Route path="/dashboard"    component={Dashboard}    />
+        <Route path="/wallets"      component={WalletsNew}   />
+        <Route path="/fx-exchange"  component={FxExchange}   />
+        <Route path="/crypto"       component={Crypto}       />
+        <Route path="/transactions" component={Transactions} />
+        <Route path="/compliance"   component={Compliance}   />
+        <Route component={NotFound} />
+      </Switch>
     </Layout>
   );
 }
