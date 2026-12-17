@@ -795,6 +795,9 @@ async function backfillPortfolioHistory(userId: number, startDate: Date, endDate
   }
 }
 
+// Sign-in email of the built-in GeorgeLancaster demo account (seeded below).
+const DEMO_USER_EMAIL = "info@amaxglobal.com.au";
+
 export async function registerRoutes(app: Express): Promise<Server> {
   const httpServer = createServer(app);
 
@@ -931,13 +934,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     await db.execute(sql.raw(`
       CREATE UNIQUE INDEX IF NOT EXISTS unique_wallet_user_currency ON wallets (user_id, currency);
     `));
-    // Seed/sync demo user — always ensure GeorgeLancaster exists with correct password
+    // Seed/sync demo user — always ensure GeorgeLancaster exists with correct password.
+    // Signs in as info@amaxglobal.com.au (owner decision, 18 Dec 2026; previously
+    // demo@amaxglobal.com.au). DEMO_LOGIN_PASSWORD, when set in the deployment's environment,
+    // replaces the built-in password, which is visible to anyone who can read this file.
     {
-      const hashed = await hashPassword("George888");
+      const hashed = await hashPassword(process.env.DEMO_LOGIN_PASSWORD || "George888");
       // Find by email OR old/new username — handles legacy rows
       const { or } = await import("drizzle-orm");
       const [existingDemo] = await db.select().from(users)
         .where(or(
+          eq(users.email, DEMO_USER_EMAIL),
           eq(users.email, "demo@amaxglobal.com.au"),
           eq(users.username, "GeorgeLancaster"),
           eq(users.username, "KenLancaster"),
@@ -948,7 +955,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         await db.update(users)
           .set({
             username: "GeorgeLancaster",
-            email: "demo@amaxglobal.com.au",
+            email: DEMO_USER_EMAIL,
             password: hashed,
             firstName: "George",
             lastName: "Lancaster",
@@ -960,7 +967,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         await db.insert(users).values({
           username: "GeorgeLancaster",
-          email: "demo@amaxglobal.com.au",
+          email: DEMO_USER_EMAIL,
           password: hashed,
           firstName: "George",
           lastName: "Lancaster",
@@ -972,7 +979,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Ensure demo user has wallets seeded (idempotent — skips existing ones)
       const [demoUser] = await db.select({ id: users.id })
-        .from(users).where(eq(users.email, "demo@amaxglobal.com.au"));
+        .from(users).where(eq(users.email, DEMO_USER_EMAIL));
       if (demoUser) {
         const seedWallets = [
           { currency: "AUD", balance: "500000.00", walletType: "fiat" },
@@ -1009,7 +1016,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     // ── Seed KYC profile for demo user — all 4 steps completed ──────────────
     {
       const [demoKyc] = await db.select({ id: users.id, kycProfileComplete: users.kycProfileComplete })
-        .from(users).where(eq(users.email, "demo@amaxglobal.com.au"));
+        .from(users).where(eq(users.email, DEMO_USER_EMAIL));
       if (demoKyc && !demoKyc.kycProfileComplete) {
         await db.update(users).set({
           // Step 1 — personal info
@@ -1049,14 +1056,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           riskLevel:  "low",
           // Periodic CDD review — 2 years from agreement date (AUSTRAC ongoing CDD)
           kycRefreshDue: new Date("2027-09-15"),
-        }).where(eq(users.email, "demo@amaxglobal.com.au"));
+        }).where(eq(users.email, DEMO_USER_EMAIL));
       }
     }
 
     // ── Seed demo transactions — only if none exist for the demo user ─────────
     {
       const [demoUser] = await db.select({ id: users.id })
-        .from(users).where(eq(users.email, "demo@amaxglobal.com.au"));
+        .from(users).where(eq(users.email, DEMO_USER_EMAIL));
       if (demoUser) {
         const existing = await db.select({ id: transactions.id })
           .from(transactions).where(eq(transactions.userId, demoUser.id)).limit(1);
